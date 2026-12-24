@@ -1,0 +1,147 @@
+/* Colors come from the original Pocket League logo: red flap, black outline. */
+:root {
+  color-scheme: light dark;
+  --flap: #d40000;
+  --paper: light-dark(#ffffff, #151515);
+  --panel: light-dark(#f3f3f2, #222222);
+  --ink: light-dark(#161616, #f1f1ef);
+  --muted: light-dark(#5c5c5a, #a9a9a5);
+  --line: light-dark(#dcdcd8, #3a3a38);
+  --link: light-dark(#b40000, #ff8a80);
+  --win: light-dark(#1f7a3d, #2f9552);
+  --loss: light-dark(#e4e4e1, #333331);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.45 var(--font-body), system-ui, sans-serif;
+}
+
+h1, h2, .wordmark { font-family: var(--font-display), sans-serif; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: 2.25rem; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+h2 { font-size: 1.5rem; font-weight: 600; margin: 0 0 .75rem; }
+p { margin: 0; }
+small { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.flap { background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%); }
+.flap-inner {
+  background: var(--flap);
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(58% - 4px), 50% calc(100% - 5px), 0 calc(58% - 4px));
+  display: flex; justify-content: space-between; align-items: flex-start;
+  height: 6.25rem;
+  padding: max(.7rem, env(safe-area-inset-top)) max(1.25rem, calc(50% - 20rem)) 0;
+}
+.wordmark { color: #fff; font-size: 1.6rem; font-weight: 700; text-decoration: none; min-height: 2.75rem; display: flex; align-items: center; }
+.sign-out { background: none; border: 0; color: #fff; font: inherit; padding: .4rem 0; min-height: 2.75rem; cursor: pointer; }
+.flap :focus-visible { outline-color: #fff; outline-offset: -2px; }
+
+.tabs { display: flex; justify-content: center; gap: .5rem; padding: .25rem 1rem 0; }
+.tabs a { color: var(--ink); font-weight: 500; padding: .65rem .9rem; text-decoration: none; border-bottom: 3px solid transparent; }
+.tabs a[aria-current] { border-color: var(--flap); font-weight: 600; }
+
+.page { max-width: 42.5rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.page.narrow { max-width: 26rem; }
+.page section { margin-top: 1rem; }
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.lede, .hint { color: var(--muted); }
+.hint { margin-bottom: .75rem; }
+.empty { background: var(--panel); padding: 1rem; border-radius: 6px; }
+
+.badge { flex: none; display: inline-block; width: 1.05rem; height: 1.2rem; clip-path: polygon(0 0, 100% 0, 100% 74%, 50% 100%, 0 74%); }
+.with-badge { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+h1 .badge { width: 1.7rem; height: 2rem; }
+.game-icon { flex: none; }
+.league-title { display: flex; align-items: center; gap: 1rem; }
+@media (prefers-color-scheme: dark) { .game-icon { filter: invert(1); } }
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { border-bottom: 1px solid var(--line); }
+.row {
+  display: flex; align-items: center; gap: .85rem; width: 100%; min-height: 3.5rem; padding: .6rem .25rem;
+  color: inherit; background: none; border: 0; font: inherit; text-align: left; text-decoration: none;
+}
+.row strong { font-weight: 600; overflow-wrap: anywhere; }
+a.row, button.row { cursor: pointer; }
+@media (hover: hover) { a.row:hover, button.row:hover { background: var(--panel); } }
+.grow { flex: 1; min-width: 0; }
+.figure { color: var(--muted); font-size: .95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.versus { flex: 1; display: grid; grid-template-columns: 1fr 1.5rem 1fr; align-items: center; overflow-wrap: anywhere; font-weight: 500; }
+.versus i { color: var(--muted); text-align: center; font-style: normal; font-weight: 400; }
+summary { cursor: pointer; padding: .75rem 0; color: var(--muted); }
+
+.stack { display: grid; gap: 1.1rem; justify-items: start; }
+.field { display: grid; gap: .35rem; width: 100%; font-weight: 500; }
+.field input, .field select {
+  width: 100%; min-height: 3rem; padding: .5rem .75rem; border: 1px solid var(--muted); border-radius: 6px;
+  background: var(--paper); color: inherit; font: inherit; font-weight: 400;
+}
+.field input[type="color"] { width: 4.5rem; padding: .25rem; }
+.inline-form { display: grid; grid-template-columns: 1fr auto; gap: .35rem .75rem; align-items: end; }
+.inline-form .message { grid-column: 1 / -1; }
+fieldset { border: 0; margin: 0; padding: 0; width: 100%; }
+legend { font-weight: 500; padding: 0; margin-bottom: .25rem; }
+.check { display: flex; align-items: center; gap: .7rem; min-height: 2.9rem; padding: .25rem 0; }
+.check input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--flap); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.15rem;
+  background: var(--ink); color: var(--paper); border: 1px solid var(--ink); border-radius: 6px;
+  font: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.button.quiet { background: none; color: var(--ink); border-color: var(--line); font-weight: 500; }
+button:disabled { opacity: .55; cursor: default; }
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+.message { color: var(--muted); overflow-wrap: anywhere; }
+.message:empty { display: none; }
+.message.error { color: var(--link); font-weight: 500; }
+
+.standings { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.standings th, .standings td { padding: .6rem .35rem; text-align: right; border-bottom: 1px solid var(--line); }
+.standings thead th { color: var(--muted); font-size: .9rem; font-weight: 500; }
+.standings .name { text-align: left; width: 100%; font-weight: 600; overflow-wrap: anywhere; }
+.standings thead .name { font-weight: 500; }
+.standings .rank { font: 700 1.5rem/1 var(--font-display), sans-serif; text-align: left; padding-left: 0; }
+
+.grid-scroll { overflow-x: auto; }
+.grid { border-collapse: separate; border-spacing: 4px; }
+.grid thead th { vertical-align: bottom; padding: 0 0 .35rem; font-weight: 500; }
+.grid thead th span {
+  writing-mode: vertical-rl; rotate: 180deg; display: inline-block; max-height: 8rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.grid tbody th, .grid thead td { position: sticky; left: 0; background: var(--paper); z-index: 1; }
+.grid tbody th {
+  max-width: 8.5rem; padding-right: .5rem; text-align: right; font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.grid td { width: 2.75rem; min-width: 2.75rem; height: 2.75rem; padding: 0; }
+.grid .self { background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 6px); }
+.cell { position: relative; }
+.cell > * {
+  display: grid; place-items: center; width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 4px;
+  background: none; color: inherit; font: 700 1.25rem/1 var(--font-display), sans-serif;
+}
+.cell button { cursor: pointer; }
+.cell.W > * { background: var(--win); border-color: var(--win); color: #fff; }
+.cell.L > * { background: var(--loss); border-color: var(--loss); color: var(--muted); }
+
+dialog { width: min(24rem, calc(100vw - 2rem)); padding: 0; border: 0; border-radius: 10px; background: var(--paper); color: inherit; }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+.dialog-body { display: grid; gap: .75rem; padding: 1.25rem; }
+.dialog-body h2 { margin: 0; }
+.pick {
+  display: flex; align-items: center; gap: .75rem; min-height: 4rem; padding: .75rem 1rem; text-align: left;
+  border: 2px solid var(--line); border-radius: 8px; background: none; color: inherit;
+  font: inherit; font-size: 1.2rem; font-weight: 600; overflow-wrap: anywhere; cursor: pointer;
+}
+.pick[aria-pressed="true"] { border-color: var(--win); }
+.dialog-foot { display: flex; justify-content: flex-end; gap: .75rem; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
